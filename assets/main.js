@@ -143,6 +143,7 @@
   // videos have no control bar: they play while on screen, and a click or tap pauses them
   all('video').forEach(function (video) {
     var held = calm;
+    if (calm) { video.removeAttribute('autoplay'); video.pause(); }
     video.addEventListener('click', function () {
       held = !video.paused;
       if (held) video.pause(); else video.play().catch(function () {});
