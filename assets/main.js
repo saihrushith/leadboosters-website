@@ -58,7 +58,7 @@
     var seen = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); seen.unobserve(en.target); } });
     }, { rootMargin: '0px 0px -8% 0px' });
-    all('.shead, .about > *, .split > *, .why > li, .dm > li, .faq > details').forEach(function (el) {
+    all('.shead, .ind > li, .about > *, .split > *, .why > li, .dm > li, .faq > details').forEach(function (el) {
       el.style.setProperty('--d', ([].indexOf.call(el.parentNode.children, el) % 4) * 70 + 'ms');
       el.classList.add('rv');
       seen.observe(el);
@@ -110,18 +110,6 @@
       });
     });
     box.addEventListener('animationend', function (e) { if (e.animationName === 'fill') show((at + 1) % tabs.length); });
-  })();
-
-  // industries: open one scene at a time
-  (function () {
-    var items = all('[data-ind] > li');
-    function open(item) {
-      items.forEach(function (li) {
-        li.classList.toggle('is-open', li === item);
-        li.querySelector('.ind__tab').setAttribute('aria-expanded', String(li === item));
-      });
-    }
-    items.forEach(function (li) { li.querySelector('.ind__tab').addEventListener('click', function () { open(li); }); });
   })();
 
   // buyers radar: lights up one buyer type at a time
