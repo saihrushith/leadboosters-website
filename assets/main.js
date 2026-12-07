@@ -22,7 +22,7 @@
   function pinTrip() { trip.classList.toggle('is-pinned', wide.matches && !calm); }
 
   // stacking cards shrink a little as the next one covers them
-  var cards = all('.stack__card');
+  var cards = all('.stack__card, .ind__item');
 
   var top = document.querySelector('.top'), bar = document.querySelector('.progress');
   var links = all('a:not(.btn)', menu);
@@ -58,12 +58,30 @@
     var seen = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); seen.unobserve(en.target); } });
     }, { rootMargin: '0px 0px -8% 0px' });
-    all('.shead, .ind > li, .about > *, .split > *, .why > li, .dm > li, .faq > details').forEach(function (el) {
+    all('.shead, .about > *, .split > *, .why > li, .dm > li, .faq > details').forEach(function (el) {
       el.style.setProperty('--d', ([].indexOf.call(el.parentNode.children, el) % 4) * 70 + 'ms');
       el.classList.add('rv');
       seen.observe(el);
     });
   }
+
+  // hero: the flow lights one step at a time while it is on screen
+  (function () {
+    var box = document.querySelector('.hero__flow'), nodes = all('li:not(.flow__run)', box);
+    var at = 0, timer, seen = false, last = nodes.length - 1;
+    function show(i) {
+      at = i;
+      nodes.forEach(function (li, n) { li.classList.toggle('is-done', n < i || i === last); li.classList.toggle('is-now', n === i); });
+      box.style.setProperty('--p', i / last);
+    }
+    function play() {
+      clearTimeout(timer);
+      if (seen) timer = setTimeout(function () { show((at + 1) % nodes.length); play(); }, at === last ? 3600 : 2200);
+    }
+    if (calm) return;
+    show(0);
+    watch(box, function (on) { seen = on; play(); });
+  })();
 
   // capability strip becomes a marquee; the copy is hidden from screen readers
   if (!calm) {
@@ -140,16 +158,6 @@
     });
   }
 
-  // videos have no control bar: they play while on screen, and a click or tap pauses them
-  all('video').forEach(function (video) {
-    var held = calm;
-    video.addEventListener('click', function () {
-      held = !video.paused;
-      if (held) video.pause(); else video.play().catch(function () {});
-    });
-    if (canWatch) watch(video, function (on) { if (!on) video.pause(); else if (!held) video.play().catch(function () {}); });
-  });
-
   var FAIL = 'We could not send your message. Please call or WhatsApp +91 95022 90703.';
   var form = document.getElementById('contact-form');
   function say(ok, text) { var el = form.querySelector('.form__status'); el.className = 'form__status ' + (ok ? 'ok' : 'bad'); el.textContent = text; }
@@ -165,7 +173,7 @@
     back.hidden = i === 0;
     next.hidden = i === stages.length - 1;
     send.hidden = !next.hidden;
-    if (move) { form.scrollIntoView({ block: 'start' }); stages[i].querySelector('input, textarea').focus({ preventScroll: true }); }
+    if (move) { if (form.getBoundingClientRect().top < 80) form.scrollIntoView({ block: 'start' }); stages[i].querySelector('input, textarea').focus({ preventScroll: true }); }
   }
   // tick-box groups need at least one choice
   function checkGroups() {
