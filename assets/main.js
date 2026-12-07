@@ -75,19 +75,19 @@
   }
 
   // about: the infographic walks through its four stages; picking a stage stops the autoplay
-  (function () {
-    var box = document.querySelector('[data-info]'), tabs = all('[data-go]', box), timer, held = calm;
+  all('[data-info]').forEach(function (box) {
+    var tabs = all('[data-go]', box), timer, held = calm;
     function show(i) {
       box.setAttribute('data-step', i);
       tabs.forEach(function (t, n) { if (n === i) t.setAttribute('aria-current', 'step'); else t.removeAttribute('aria-current'); });
     }
-    show(calm ? 3 : 0);
+    show(calm ? tabs.length - 1 : 0);
     tabs.forEach(function (t, i) { t.addEventListener('click', function () { held = true; clearInterval(timer); show(i); }); });
     watch(box, function (on) {
       clearInterval(timer);
-      if (on && !held) timer = setInterval(function () { show((+box.getAttribute('data-step') + 1) % 4); }, 3200);
+      if (on && !held) timer = setInterval(function () { show((+box.getAttribute('data-step') + 1) % tabs.length); }, 3800);
     });
-  })();
+  });
 
   // services: tabbed showcase that advances by itself until someone chooses
   (function () {
@@ -143,7 +143,6 @@
   // videos have no control bar: they play while on screen, and a click or tap pauses them
   all('video').forEach(function (video) {
     var held = calm;
-    if (calm) { video.removeAttribute('autoplay'); video.pause(); }
     video.addEventListener('click', function () {
       held = !video.paused;
       if (held) video.pause(); else video.play().catch(function () {});

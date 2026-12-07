@@ -44,16 +44,28 @@ svg.ic { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-wid
 @keyframes rise { from { opacity: 0; transform: translateY(22px); } }
 
 /* hero: real footage behind a solid white panel */
-.hero { position: relative; isolation: isolate; overflow: hidden; background: #fff; }
-.hero__video { position: absolute; top: 0; right: 0; z-index: -1; width: 66%; height: 100%; max-width: none; object-fit: cover; cursor: pointer; -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%); mask-image: linear-gradient(90deg, transparent, #000 34%); }
-.hero__in { display: flex; align-items: center; min-height: clamp(520px, calc(100svh - 150px), 780px); padding-block: 48px; pointer-events: none; }
-.hero__copy { max-width: 640px; pointer-events: auto; }
+.hero { position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(60% 55% at 92% 0%, rgba(53,166,222,.13), transparent), radial-gradient(50% 50% at 4% 12%, rgba(72,184,86,.11), transparent), #fff; }
+.waves { position: absolute; left: 0; bottom: 0; z-index: -1; width: 100%; height: 55%; }
+.hero__in { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: clamp(40px, 7vh, 72px); min-height: clamp(540px, calc(100svh - 150px), 820px); padding-block: 48px; text-align: center; }
+.hero__copy { display: flex; flex-direction: column; align-items: center; max-width: 1040px; }
 .hero h1 { font-size: clamp(34px, 4.6vw, 64px); font-weight: 700; line-height: 1.08; letter-spacing: -.025em; margin-bottom: 24px; text-wrap: balance; }
 .hero h1 em { font-style: normal; color: var(--blue-ink); }
-.hero__lead { max-width: 34ch; font: 500 clamp(17px, 1.6vw, 21px)/1.55 var(--f-d); color: var(--ink); }
-.hero__copy .actions { margin-top: 32px; }
+.hero__lead { max-width: 52ch; font: 500 clamp(17px, 1.6vw, 21px)/1.55 var(--f-d); color: var(--ink); }
+.hero__copy .actions { justify-content: center; margin-top: 28px; }
 .hero__copy > * { animation: rise .7s var(--ease-out) both; }
 .hero__copy > :nth-child(2) { animation-delay: 80ms; } .hero__copy > :nth-child(3) { animation-delay: 160ms; }
+.flow { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); width: 100%; max-width: 1080px; margin: 0; padding: 0; list-style: none; }
+.flow::before, .flow::after { content: ""; position: absolute; left: 10%; right: 10%; top: 35px; height: 3px; border-radius: 2px; background: var(--soft); }
+.flow::after { background: linear-gradient(90deg, var(--blue), var(--green)); transform-origin: left; animation: flowx 7s linear infinite both; }
+.flow li { position: relative; z-index: 1; display: grid; justify-items: center; align-content: start; gap: 14px; }
+.flow span { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: #fff; border: 2px solid color-mix(in srgb, var(--green) calc(var(--i) * 25%), var(--blue)); box-shadow: 0 14px 30px -16px rgba(6,28,48,.45); animation: arrive 7s var(--ease-out) calc(var(--i) * 1.4s) infinite; }
+.flow svg { width: 30px; height: 30px; fill: none; stroke: var(--navy); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.flow li:last-child span { background: var(--green); }
+.flow b { font: 600 16px var(--f-d); color: var(--ink); }
+.flow:not(.live) *, .flow:not(.live)::after { animation-play-state: paused !important; }
+@keyframes flowx { 0% { transform: scaleX(0); opacity: 1; } 80% { transform: scaleX(1); opacity: 1; } 94% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes flowy { 0% { transform: scaleY(0); opacity: 1; } 80%, 94% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+@keyframes arrive { 0%, 22%, 100% { transform: none; background-color: #fff; } 6% { transform: scale(1.18); background-color: #d9f1e8; } }
 .intro { display: grid; grid-template-columns: 1.7fr 1fr; gap: 24px 64px; padding-block: 56px; }
 .intro p { margin: 0; font-size: 17px; line-height: 1.75; }
 .intro p + p { color: var(--ink); font-weight: 500; }
@@ -76,6 +88,16 @@ svg.ic { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-wid
 /* sections */
 .sec--tint { background: #f3f7fa; }
 .sec { position: relative; padding: clamp(56px, 7vw, 104px) 0; }
+#challenges, #buyers { background: radial-gradient(55% 60% at 88% 8%, rgba(53,166,222,.26), transparent), radial-gradient(45% 55% at 6% 96%, rgba(72,184,86,.2), transparent), var(--navy); color: #bcd2e4; }
+#challenges .pain__head h2, #buyers h2, #buyers strong { color: #fff; }
+#challenges .pain__head p, #buyers p { color: #bcd2e4; }
+#challenges .stack__card { color: var(--body); }
+#challenges .stack__card p { color: var(--body); }
+#buyers .hunt button:not(.is-on) { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.22); color: #fff; }
+#buyers .radar { background: repeating-radial-gradient(circle, transparent 0 15.6%, rgba(53,166,222,.34) 15.6% calc(15.6% + 1.5px)), radial-gradient(circle, #123a5c, #0a263f); box-shadow: 0 40px 80px -40px #000; }
+#buyers .radar::before, #buyers .radar::after { background: rgba(53,166,222,.34); }
+#buyers .blip:not(.is-on) b { color: #fff; }
+#buyers .radar__you { box-shadow: 0 0 0 8px rgba(255,255,255,.14); }
 .shead { max-width: 800px; margin: 0 auto 46px; text-align: center; }
 .shead__q { font: 600 16px var(--f-d); color: var(--blue-ink); margin-bottom: 8px; }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
@@ -355,8 +377,12 @@ svg.ic { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-wid
 }
 @media (max-width: 1040px) {
   .about, .pain, .duo { grid-template-columns: minmax(0, 1fr); }
-  .hero__video { position: static; display: block; width: 100%; height: auto; aspect-ratio: 16 / 11; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
-  .hero__in { min-height: 0; padding-block: 4px 36px; }
+  .hero__in { gap: 36px; min-height: 0; padding-block: 32px 40px; }
+  .flow { grid-template-columns: 1fr; gap: 18px; max-width: 300px; }
+  .flow li { grid-template-columns: 56px 1fr; justify-items: start; align-items: center; align-content: center; text-align: left; }
+  .flow span { width: 56px; height: 56px; } .flow svg { width: 24px; height: 24px; }
+  .flow::before, .flow::after { left: 27px; right: auto; top: 28px; bottom: 28px; width: 3px; height: auto; }
+  .flow::after { transform-origin: top; animation-name: flowy; }
   .intro { grid-template-columns: 1fr; padding-block: 36px; }
   .pain__head, .duo__side { position: static; }
   .show.is-ready .show__tabs { grid-template-columns: repeat(3, 1fr); }
