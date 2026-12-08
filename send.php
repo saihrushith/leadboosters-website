@@ -130,7 +130,7 @@ function emailEnquiry(string $id, array $fields, array $questions): bool
         'MIME-Version' => '1.0',
         'Content-Type' => 'text/html; charset=UTF-8',
         'Content-Transfer-Encoding' => 'quoted-printable',
-    ]);
+    ], '-f' . $sender); // Hostinger: bounces and SPF checks use the same domain address as From.
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
