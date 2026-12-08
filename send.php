@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-const ENQUIRY_RECIPIENT = 'contactleadboosters@gmail.com';
-const ENQUIRY_SENDER = 'no-reply@leadboosters.in';
+const ENQUIRY_RECIPIENT = 'info@leadboosters.in';
+const ENQUIRY_SENDER = 'info@leadboosters.in';
 const ENQUIRY_LOG = 'leadboosters-form-log.txt';
 const RECEIVED_MESSAGE = 'Thank you. We received your discovery call request and will be in touch.';
 const RETRY_MESSAGE = 'We could not receive your enquiry right now. Please try again or call +91 95022 90703.';
