@@ -585,49 +585,49 @@ SOFTWARE.
 
       <section class="section surface-blue" id="faq" aria-labelledby="faq-title">
         <div class="shell faq-layout">
-          <header class="section-heading heading-centered">
+          <header class="section-heading">
             <p class="eyebrow">Frequently Asked Questions</p>
             <h2 id="faq-title">Frequently Asked Questions About B2B Lead Generation</h2>
           </header>
           <div class="faq-list">
-            <details name="faq">
-              <summary><span>1. What does a B2B lead generation agency do?</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg></summary>
+            <details name="faq" open>
+              <summary><span>What does a B2B lead generation agency do?</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg></summary>
               <p>A B2B lead generation agency helps businesses identify potential customers, research relevant decision-makers, initiate business conversations and create sales opportunities.</p>
             </details>
             <details name="faq">
-              <summary><span>2. Does LeadBoosters provide B2B lead generation services in Hyderabad?</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg></summary>
+              <summary><span>Does LeadBoosters provide B2B lead generation services in Hyderabad?</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg></summary>
               <p>Yes. LeadBoosters is based in Hyderabad and focuses on helping industrial manufacturers, equipment suppliers and technology solution providers identify potential business customers.</p>
             </details>
-            <details name="faq" open>
-              <summary><span>3. Which industries does LeadBoosters specialise in?</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg></summary>
+            <details name="faq">
+              <summary><span>Which industries does LeadBoosters specialise in?</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg></summary>
               <p>Our primary focus includes warehouse racking, material handling equipment, warehouse automation, RFID and inventory tracking, and industrial automation and engineering.</p>
             </details>
             <details name="faq">
-              <summary><span>4. What is included in your B2B lead generation services?</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg></summary>
+              <summary><span>What is included in your B2B lead generation services?</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg></summary>
               <p>Depending on the agreed campaign scope, our services include prospect research, decision-maker identification, LinkedIn outreach, email outreach, lead qualification, follow-ups and appointment setting.</p>
             </details>
             <details name="faq">
-              <summary><span>5. What is B2B appointment setting?</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg></summary>
+              <summary><span>What is B2B appointment setting?</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg></summary>
               <p>B2B appointment setting involves identifying relevant prospects, initiating business conversations and coordinating meetings between potential customers and a company's sales team.</p>
             </details>
             <details name="faq">
-              <summary><span>6. Does LeadBoosters work with businesses outside Hyderabad?</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg></summary>
+              <summary><span>Does LeadBoosters work with businesses outside Hyderabad?</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg></summary>
               <p>Yes. Hyderabad is our primary target location, but we also accept suitable projects from businesses across India.</p>
             </details>
             <details name="faq">
-              <summary><span>7. How does LeadBoosters qualify potential customers?</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg></summary>
+              <summary><span>How does LeadBoosters qualify potential customers?</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg></summary>
               <p>We evaluate prospects based on the agreed ideal customer profile, company relevance, business requirements, decision-maker involvement and interest in the offered solution.</p>
             </details>
             <details name="faq">
-              <summary><span>8. Does LeadBoosters guarantee sales or business closures?</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg></summary>
+              <summary><span>Does LeadBoosters guarantee sales or business closures?</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg></summary>
               <p>No. Our services focus on prospect research, outreach, lead qualification and appointment setting. Final proposals, negotiations and sales closures are managed by the client's sales team.</p>
             </details>
             <details name="faq">
-              <summary><span>9. Does LeadBoosters also provide digital marketing services?</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg></summary>
+              <summary><span>Does LeadBoosters also provide digital marketing services?</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg></summary>
               <p>Yes. We offer SEO, social media marketing, Google Ads and Meta Ads management to support businesses with online visibility and customer acquisition.</p>
             </details>
             <details name="faq">
-              <summary><span>10. How can I get started with LeadBoosters?</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg></summary>
+              <summary><span>How can I get started with LeadBoosters?</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg></summary>
               <p>Contact our team to discuss your products, target industries, ideal customers and business development objectives. We will understand your requirements and recommend a suitable approach.</p>
             </details>
           </div>
@@ -864,6 +864,38 @@ SOFTWARE.
         </div>
       </div>
     </footer>
+    <script>
+      (() => {
+        // iOS only applies :active styles when a touch listener exists.
+        document.addEventListener('touchstart', () => {}, { passive: true });
+
+        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        const observer = new IntersectionObserver(entries => {
+          entries.filter(entry => entry.isIntersecting).forEach(({ target }, order) => {
+            observer.unobserve(target);
+            const delay = Math.min(order, 4) * 70;
+            target.style.transitionDelay = `${delay}ms`;
+            target.classList.add('is-visible');
+            setTimeout(() => {
+              target.classList.remove('reveal', 'is-visible');
+              target.style.transitionDelay = '';
+            }, delay + 600);
+          });
+        }, { rootMargin: '0px 0px -8% 0px' });
+
+        const targets = document.querySelectorAll(
+          '.intro-heading, .section-heading:not(.services-intro, #process .section-heading, #faq .section-heading), ' +
+          '.statement, .card:not(.process-card), .buyer-list li, .digital-note, .location-image, .faq-list details, .contact-card'
+        );
+        // Only content that starts below the screen is hidden, so nothing visible flashes.
+        for (const target of targets) {
+          if (target.getBoundingClientRect().top < innerHeight) continue;
+          target.classList.add('reveal');
+          observer.observe(target);
+        }
+      })();
+    </script>
     <script>
       (() => {
         const gallery = document.querySelector('.hero-gallery');
