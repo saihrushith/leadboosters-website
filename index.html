@@ -164,7 +164,8 @@ SOFTWARE.
       </section>
 
       <section class="section" id="about" aria-labelledby="about-title">
-        <div class="shell split">
+        <div class="shell split split-even">
+          <div class="intro-copy">
           <header class="intro-heading">
             <p class="eyebrow ink-secondary">Introduction</p>
             <h2 id="about-title">Helping Industrial Businesses Find and Connect with the Right Customers</h2>
@@ -178,6 +179,8 @@ SOFTWARE.
               <p>Our objective is to help your sales team spend less time searching for prospects and more time engaging with potential customers.</p>
             </div>
           </div>
+          </div>
+          <div class="intro-form"></div>
         </div>
       </section>
 
@@ -224,13 +227,13 @@ SOFTWARE.
       </section>
 
       <section class="section surface-dark" id="services" aria-labelledby="services-title">
-        <div class="shell services-layout">
-          <header class="section-heading services-intro">
+        <div class="shell">
+          <header class="section-heading heading-centered">
             <p class="eyebrow">Our Services</p>
             <h2 id="services-title">B2B Lead Generation &amp; Appointment Setting Services</h2>
             <p class="section-lead">We combine company research, decision-maker identification and personalised outreach to help industrial businesses discover and engage potential buyers.</p>
           </header>
-          <div class="service-stack">
+          <div class="service-grid">
             <article class="card service-card">
               <header class="card-title">
                 <h3>01. B2B Prospect Research</h3>
@@ -885,7 +888,7 @@ SOFTWARE.
         }, { rootMargin: '0px 0px -8% 0px' });
 
         const targets = document.querySelectorAll(
-          '.intro-heading, .section-heading:not(.services-intro, #process .section-heading, #faq .section-heading), ' +
+          '.intro-heading, .section-heading:not(#process .section-heading, #faq .section-heading), ' +
           '.statement, .card:not(.process-card), .buyer-list li, .digital-note, .location-map, .faq-list details, .contact-card'
         );
         // Only content that starts below the screen is hidden, so nothing visible flashes.
@@ -955,17 +958,17 @@ SOFTWARE.
     </script>
     <script>
       (() => {
-        const form = document.querySelector('#discovery-form');
+        function initForm(form) {
         const steps = Array.from(form.querySelectorAll('.form-category'));
-        const backButton = form.querySelector('#form-back');
+        const backButton = form.querySelector('.form-buttons [type="button"]');
         const submitButton = form.querySelector('button[type="submit"]');
-        const restartButton = form.querySelector('#form-restart');
+        const restartButton = form.querySelector('.form-actions > [type="button"]');
         const formButtons = form.querySelector('.form-buttons');
-        const stepCount = form.querySelector('#form-step-count');
-        const progress = form.querySelector('#form-step-progress');
-        const formNote = document.querySelector('#form-note');
-        const firstField = document.querySelector('#full-name');
-        const industry = document.querySelector('#inquiry-sector');
+        const stepCount = form.querySelector('.form-progress span');
+        const progress = form.querySelector('.form-progress progress');
+        const formNote = form.querySelector('.form-note');
+        const firstField = form.querySelector('[name="fullName"]');
+        const industry = form.querySelector('[name="industrySector"]');
         const mobileMenu = document.querySelector('.mobile-menu');
         const finalButtonLabel = submitButton.textContent;
         const invalidField = ':is(input, select, textarea):invalid';
@@ -1013,7 +1016,8 @@ SOFTWARE.
           updateValidity();
         }
 
-        document.addEventListener('click', event => {
+        // Page links such as "Book a Discovery Call" lead to the form at the bottom.
+        if (form.id === 'discovery-form') document.addEventListener('click', event => {
           const link = event.target.closest('a[href^="#"]');
           if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
@@ -1137,6 +1141,20 @@ SOFTWARE.
         showStep(0);
         progress.parentElement.hidden = false;
         submitButton.disabled = false;
+        }
+
+        // The introduction shows a second copy of the booking form, with its own ids.
+        const mainForm = document.querySelector('#discovery-form');
+        const copy = mainForm.closest('.contact-card').cloneNode(true);
+        copy.classList.remove('reveal', 'is-visible');
+        for (const name of ['id', 'for', 'aria-labelledby', 'aria-describedby']) {
+          for (const element of copy.querySelectorAll(`[${name}]`)) {
+            element.setAttribute(name, `${element.getAttribute(name)}-intro`);
+          }
+        }
+        document.querySelector('.intro-form').append(copy);
+        initForm(mainForm);
+        initForm(copy.querySelector('form'));
       })();
     </script>
   </body>
